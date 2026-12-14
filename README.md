@@ -24,3 +24,6 @@ La web actual es una primera versión visual. La confirmación de asistencia tod
 - `script.js`: cuenta atrás y menú móvil.
 
 Las fotografías y las tipografías se cargan desde proveedores externos (Unsplash y Google Fonts).
+
+
+Estado: Pages configurado desde los ajustes del repositorio. El despliegue se verificará con la siguiente ejecución de Actions.
