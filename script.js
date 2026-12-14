@@ -1,5 +1,5 @@
 (() => {
-  const weddingDate = new Date("2027-05-08T13:00:00+02:00").getTime();
+  const weddingDate = new Date("2027-05-08T00:00:00+02:00").getTime();
   const ids = ["days", "hours", "minutes", "seconds"];
   const updateCountdown = () => {
     const distance = weddingDate - Date.now();
