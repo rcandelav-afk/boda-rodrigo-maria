@@ -101,7 +101,8 @@
          ...[...list.querySelectorAll(".person-card")].map(card => readPerson(
            card.querySelector(".guest-name").value.trim(),
            card.querySelector(".guest-relation").value.trim(),
-           card.querySelector(".guest-dietary").value.trim()
+           card.querySelector(".guest-dietary").value.trim(),
+           card.querySelector(".guest-menu").value.trim()
          ))]
       : [readPerson(form.elements.mainName.value.trim(), "Invitado principal", form.elements.mainDietary.value.trim(), form.elements.mainMenu.value.trim())];
 
