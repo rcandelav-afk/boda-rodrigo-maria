@@ -16,7 +16,7 @@ const CONFIG = {
 const HEADERS = [
   "Fecha de recepción", "ID de grupo", "Nombre del contacto", "Email de contacto",
   "Asistencia", "Nombre del asistente", "Relación", "Necesidades alimentarias", "Preferencia de menú",
-  "Autobús", "Horario de vuelta", "Canción", "Comentarios"
+  "Canción", "Comentarios"
 ];
 
 function setup() {
@@ -90,8 +90,6 @@ function doPost(e) {
       if (!sheet) throw new Error("No existe la hoja Respuestas.");
       const groupId = Utilities.getUuid();
       const now = new Date();
-      const bus = attendance.startsWith("Sí") ? clean_(data.bus, 30) : "";
-      const busReturn = attendance.startsWith("Sí") ? clean_(data.busReturn, 50) : "";
       const song = clean_(data.song, 180);
       const notes = clean_(data.notes, 1000);
       const rows = attendees.map((person, index) => [
@@ -100,7 +98,7 @@ function doPost(e) {
         safeCell_(clean_(person.relationship, 60) || (index === 0 ? "Invitado principal" : "")),
         safeCell_(clean_(person.dietary, 500)),
         safeCell_(clean_(person.menu, 120)),
-        bus, busReturn, safeCell_(song), safeCell_(notes)
+        safeCell_(song), safeCell_(notes)
       ]);
       sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
     } finally {
