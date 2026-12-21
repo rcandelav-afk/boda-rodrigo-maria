@@ -41,7 +41,6 @@
   const message = document.getElementById("form-message");
   const submit = document.getElementById("submit-rsvp");
   const companionsBlock = document.getElementById("companions-block");
-  const travelFields = document.getElementById("travel-fields");
   let personCount = 0;
   const MAX_TOTAL_PEOPLE = 10; // Incluye a la persona que rellena el formulario.
 
@@ -49,7 +48,6 @@
     const attendance = form.querySelector('input[name="attendance"]:checked')?.value || "";
     const attending = attendance.startsWith("Sí");
     companionsBlock.hidden = !attending;
-    travelFields.hidden = !attending;
     if (!attending) {
       list.innerHTML = "";
       personCount = 0;
@@ -111,8 +109,6 @@
       email: form.elements.email.value.trim(),
       attendance,
       attendees,
-      bus: attendance.startsWith("Sí") ? (form.elements.bus.value || "Sin indicar") : "",
-      busReturn: attendance.startsWith("Sí") ? form.elements.busReturn.value : "",
       song: form.elements.song.value.trim(),
       notes: form.elements.notes.value.trim(),
       privacy: form.elements.privacy.checked,
