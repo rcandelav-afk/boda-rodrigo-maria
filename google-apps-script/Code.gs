@@ -99,6 +99,7 @@ function doPost(e) {
         safeCell_(clean_(person.name, 100)),
         safeCell_(clean_(person.relationship, 60) || (index === 0 ? "Invitado principal" : "")),
         safeCell_(clean_(person.dietary, 500)),
+        safeCell_(clean_(person.menu, 120)),
         bus, busReturn, safeCell_(song), safeCell_(notes)
       ]);
       sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
