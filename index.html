@@ -102,7 +102,62 @@
     <section class="rsvp section" id="confirmacion">
       <p class="eyebrow">QUEREMOS CONTAR CONTIGO</p>
       <h2>¿Nos <em>acompañas?</em></h2>
-      <p>La confirmación de asistencia estará disponible próximamente. Estamos preparando un formulario para que puedas indicarnos quiénes vendréis y cualquier detalle que debamos tener en cuenta.</p>
+      <p class="rsvp-lead">Nos haría muchísima ilusión compartir este día contigo. Confírmanos vuestra asistencia antes del 1 de marzo de 2027.</p>
+
+      <form class="rsvp-form" id="rsvp-form">
+        <div class="form-intro">
+          <span class="form-step">01 / VUESTRA CONFIRMACIÓN</span>
+          <p>Cuéntanos quién eres y si podrás acompañarnos.</p>
+        </div>
+        <label class="field-label" for="main-name">Tu nombre y apellidos *</label>
+        <input id="main-name" name="mainName" autocomplete="name" required maxlength="100" placeholder="Nombre y apellidos">
+        <label class="field-label" for="contact-email">Correo electrónico *</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="nombre@ejemplo.com">
+        <fieldset class="choice-field">
+          <legend>¿Podrás acompañarnos? *</legend>
+          <label><input type="radio" name="attendance" value="Sí, allí estaré" required> Sí, allí estaré</label>
+          <label><input type="radio" name="attendance" value="No podré asistir"> No podré asistir</label>
+        </fieldset>
+
+        <div class="companions-block" id="companions-block">
+          <div class="companions-heading">
+            <div><span class="form-step">02 / QUIÉNES VENÍS</span><p>Si vienes acompañado, añade aquí a cada persona.</p></div>
+            <button type="button" class="add-person" id="add-person">+ Añadir acompañante</button>
+          </div>
+          <div id="companions-list"></div>
+        </div>
+
+        <div class="travel-fields" id="travel-fields">
+          <div class="form-step">03 / TRANSPORTE</div>
+          <fieldset class="choice-field">
+            <legend>¿Necesitaréis autobús?</legend>
+            <label><input type="radio" name="bus" value="Sí"> Sí</label>
+            <label><input type="radio" name="bus" value="No"> No</label>
+          </fieldset>
+          <label class="field-label" for="bus-return">Si utilizáis autobús, ¿qué horario de vuelta preferís?</label>
+          <select id="bus-return" name="busReturn">
+            <option value="">Selecciona una opción</option>
+            <option value="Primer autobús">Primer autobús</option>
+            <option value="Segundo autobús">Segundo autobús</option>
+            <option value="Indistinto">Me resulta indiferente</option>
+          </select>
+        </div>
+
+        <div class="extra-fields">
+          <div class="form-step">04 / UN ÚLTIMO DETALLE</div>
+          <label class="field-label" for="song">¿Qué canción no puede faltar en la fiesta?</label>
+          <input id="song" name="song" maxlength="180" placeholder="Canción y artista (si se te ocurre)">
+          <label class="field-label" for="notes">¿Quieres contarnos algo más?</label>
+          <textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Cualquier comentario o detalle que debamos saber..."></textarea>
+        </div>
+
+        <label class="honeypot" aria-hidden="true">No rellenes este campo<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="privacy-check"><input type="checkbox" name="privacy" required> He leído y acepto que los datos facilitados se utilicen exclusivamente para organizar la boda. *</label>
+        <button class="button button-submit" type="submit" id="submit-rsvp">Enviar confirmación</button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="form-small">Los datos se utilizarán únicamente para la organización de la celebración.</p>
+      </form>
+      <iframe name="rsvp-target" id="rsvp-target" title="Confirmación de asistencia" class="submit-frame"></iframe>
       <p class="rsvp-date">RODRIGO & MARÍA · 08.05.2027</p>
     </section>
   </main>
