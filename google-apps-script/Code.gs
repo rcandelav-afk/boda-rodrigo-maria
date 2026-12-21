@@ -127,14 +127,14 @@ function safeCell_(value) {
 }
 
 function response_(status, nonce) {
-  const payload = {
-    type: status === "success" ? "wedding-rsvp-success" : "wedding-rsvp-error",
-    nonce: nonce || ""
-  };
-  const message = JSON.stringify(payload);
+  // Redirige el iframe a una página de nuestro propio dominio.
+  // El navegador permite entonces que script.js lea el resultado sin postMessage.
+  const resultUrl = "https://rcandelav-afk.github.io/boda-rodrigo-maria/rsvp-result.html" +
+    "?status=" + encodeURIComponent(status) +
+    "&nonce=" + encodeURIComponent(nonce || "");
   return HtmlService.createHtmlOutput(
     '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
-    'window.top.postMessage(' + message + ',"*");' +
+    'window.location.replace(' + JSON.stringify(resultUrl) + ');' +
     '</script></body></html>'
   );
 }
