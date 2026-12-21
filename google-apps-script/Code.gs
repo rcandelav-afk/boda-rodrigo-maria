@@ -127,7 +127,7 @@ function response_(status) {
   const type = status === "success" ? "wedding-rsvp-success" : "wedding-rsvp-error";
   return HtmlService.createHtmlOutput(
     '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
-    'window.top.postMessage({type:"' + type + '"},"*");' +
+    'window.parent.postMessage({type:"' + type + '"},"*");' +
     '</script></body></html>'
   );
 }
