@@ -27,7 +27,7 @@ La interfaz del formulario está integrada en la web. Para activar el almacenami
 - No compartas la URL de administración ni la hoja de respuestas.
 - El formulario admite hasta 10 personas por envío en esta primera configuración; se puede ajustar en `google-apps-script/Code.gs` y `script.js`.
 - El sistema guarda una fila por persona, con su asistencia, alergias/necesidades alimentarias y preferencia de menú, además de los datos de transporte y contacto del grupo.
-- La fecha límite que muestra el formulario es el 1 de marzo de 2027; se puede cambiar en `index.html`.
+- La fecha límite de respuesta está pendiente de decidir; el formulario no fija una fecha por ahora.
 
 ## Archivos
 - `index.html`: estructura y formulario RSVP.
