@@ -2,28 +2,36 @@
 
 Web de la boda en Huerta del Conde (Cáceres).
 
-## Tecnología
+## Web pública
 - HTML, CSS y JavaScript estáticos.
-- Publicación gratuita prevista con GitHub Pages.
+- Publicación gratuita con GitHub Pages.
 - No se almacenan nombres, teléfonos ni respuestas de invitados en este repositorio.
 
-## Publicación
-1. En GitHub, abre **Settings → Pages**.
-2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
-3. En **Actions**, comprueba que el flujo **Deploy wedding website to GitHub Pages** termina correctamente.
-4. La dirección será: https://rcandelav-afk.github.io/boda-rodrigo-maria/
+## Confirmaciones RSVP
+La interfaz del formulario está integrada en la web. Para activar el almacenamiento privado:
 
-Cada cambio que se suba a `main` volverá a publicar la web automáticamente.
+1. Abre https://script.google.com/ con la cuenta de Google que vaya a custodiar las respuestas.
+2. Crea un proyecto nuevo de Apps Script.
+3. Copia el contenido de `google-apps-script/Code.gs` en el editor, sustituyendo el contenido de `Código.gs`.
+4. Guarda el proyecto y ejecuta una vez la función `setup`. Autoriza los permisos solicitados.
+5. La función crea una hoja de cálculo en tu Google Drive. Mantén esa hoja privada; no la compartas públicamente.
+6. En Apps Script, pulsa **Implementar → Nueva implementación → Aplicación web**.
+7. Ejecutar como: **tu cuenta**. Quién tiene acceso: **Cualquier usuario**. Esto permite que los invitados envíen respuestas sin iniciar sesión.
+8. Implementa y copia la URL que termina en `/exec`.
+9. Añadiremos esa URL a `rsvp-config.js` como valor de `window.RSVP_ENDPOINT`.
 
-## Antes de invitar
-La web actual es una primera versión visual. La confirmación de asistencia todavía no recoge ni almacena respuestas. El sistema RSVP y su hoja privada deben configurarse y probarse por separado antes de compartirlo con los invitados.
+### Privacidad y límites
+- El repositorio es público; no subas aquí datos de invitados ni la hoja de cálculo.
+- La hoja de respuestas se crea en tu Drive y debe permanecer privada.
+- El endpoint de envío será accesible públicamente para recibir confirmaciones. El script valida los campos, limita el tamaño de los envíos, usa un campo trampa y aplica una breve limitación de repetición por email. No es una verificación de identidad ni una protección absoluta contra abuso.
+- No compartas la URL de administración ni la hoja de respuestas.
+- El formulario admite hasta 10 personas por envío en esta primera configuración; se puede ajustar en `google-apps-script/Code.gs` y `script.js`.
+- El sistema guarda una fila por persona, con su asistencia, alergias/necesidades alimentarias y preferencia de menú, además de los datos de transporte y contacto del grupo.
+- La fecha límite que muestra el formulario es el 1 de marzo de 2027; se puede cambiar en `index.html`.
 
-## Contenido
-- `index.html`: estructura y textos.
-- `styles.css`: diseño adaptable a móvil.
-- `script.js`: cuenta atrás y menú móvil.
-
-Las fotografías y las tipografías se cargan desde proveedores externos (Unsplash y Google Fonts).
-
-
-Estado: Pages configurado desde los ajustes del repositorio. El despliegue se verificará con la siguiente ejecución de Actions.
+## Archivos
+- `index.html`: estructura y formulario RSVP.
+- `styles.css`: diseño adaptable.
+- `script.js`: cuenta atrás, navegación y lógica del formulario.
+- `rsvp-config.js`: URL pública del endpoint Apps Script (pendiente de configurar).
+- `google-apps-script/Code.gs`: backend y creación de hoja privada.
