@@ -74,7 +74,7 @@
       <label class="field-label">Relación contigo</label>
       <input class="guest-relation" maxlength="60" placeholder="Pareja, hijo/a, familiar, amigo/a...">
       <label class="field-label">Alergias, intolerancias o necesidades alimentarias</label>
-      <textarea class="guest-dietary" rows="2" maxlength="500" placeholder="Indica cualquier necesidad alimentaria"></textarea>
+      <textarea class="guest-dietary" rows="2" maxlength="500" placeholder="Indica cualquier necesidad alimentaria"></textarea>\n      <label class="field-label">Preferencia de menú (si procede)</label>\n      <input class="guest-menu" maxlength="120" placeholder="Por ejemplo, menú infantil o vegetariano">
     `;
     card.querySelector(".remove-person").addEventListener("click", () => {
       card.remove();
@@ -89,7 +89,7 @@
   form.querySelectorAll('input[name="attendance"]').forEach(radio => radio.addEventListener("change", updateAttendanceFields));
   updateAttendanceFields();
 
-  const readPerson = (name, relationship, dietary) => ({name, relationship, dietary});
+  const readPerson = (name, relationship, dietary, menu) => ({name, relationship, dietary, menu});
   form.addEventListener("submit", event => {
     event.preventDefault();
     message.textContent = "";
@@ -97,7 +97,7 @@
     if (form.elements.website.value) return;
     const attendance = form.querySelector('input[name="attendance"]:checked')?.value || "";
     const attendees = attendance.startsWith("Sí")
-      ? [readPerson(form.elements.mainName.value.trim(), "Invitado principal", form.elements.mainDietary.value.trim()),
+      ? [readPerson(form.elements.mainName.value.trim(), "Invitado principal", form.elements.mainDietary.value.trim(), form.elements.mainMenu.value.trim()),
          ...[...list.querySelectorAll(".person-card")].map(card => readPerson(
            card.querySelector(".guest-name").value.trim(),
            card.querySelector(".guest-relation").value.trim(),
