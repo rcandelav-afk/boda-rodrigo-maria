@@ -154,3 +154,13 @@ footer small { font-size: 8px; letter-spacing: .12em; opacity: .65; }
   .add-person { width: 100%; }
   .choice-field label { display: flex; margin: 12px 0; }
 }
+
+/* Improve readability of RSVP fields on small screens */
+.rsvp-form .field-label, .rsvp-form .choice-field legend { font-size: 11px; }
+.rsvp-form input:not([type="radio"]):not([type="checkbox"]), .rsvp-form select, .rsvp-form textarea { font-size: 13px; }
+.rsvp-form .choice-field label, .rsvp-form .privacy-check { font-size: 11px; }
+@media (max-width: 560px) {
+  .rsvp-form .field-label, .rsvp-form .choice-field legend { font-size: 12px; }
+  .rsvp-form input:not([type="radio"]):not([type="checkbox"]), .rsvp-form select, .rsvp-form textarea { font-size: 14px; }
+  .rsvp-form .choice-field label, .rsvp-form .privacy-check { font-size: 12px; }
+}
