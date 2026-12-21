@@ -57,21 +57,24 @@ function setup() {
 }
 
 function doPost(e) {
+  let nonce = "";
   try {
     const raw = e && e.parameter && e.parameter.payload;
-    if (!raw || raw.length > 20000) return response_("error");
+    if (!raw || raw.length > 20000) return response_("error", nonce);
     const data = JSON.parse(raw);
-    if (data.website) return response_("success"); // honeypot
-    if (data.privacy !== true) return response_("error");
+    nonce = clean_(data.nonce, 80);
+    if (!/^[a-f0-9-]{32,40}$/i.test(nonce)) return response_("error", "");
+    if (data.website) return response_("success", nonce); // honeypot
+    if (data.privacy !== true) return response_("error", nonce);
     const mainName = clean_(data.mainName, 100);
     const email = clean_(data.email, 150).toLowerCase();
     const attendance = clean_(data.attendance, 40);
     const attendees = Array.isArray(data.attendees) ? data.attendees : [];
-    if (!mainName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return response_("error");
-    if (!["Sí, allí estaré", "No podré asistir"].includes(attendance)) return response_("error");
-    if (!attendees.length || attendees.length > CONFIG.maxPeoplePerSubmission) return response_("error");
-    if (!attendance.startsWith("Sí") && attendees.length !== 1) return response_("error");
-    if (attendees.some(person => !person || !clean_(person.name, 100))) return response_("error");
+    if (!mainName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return response_("error", nonce);
+    if (!["Sí, allí estaré", "No podré asistir"].includes(attendance)) return response_("error", nonce);
+    if (!attendees.length || attendees.length > CONFIG.maxPeoplePerSubmission) return response_("error", nonce);
+    if (!attendance.startsWith("Sí") && attendees.length !== 1) return response_("error", nonce);
+    if (attendees.some(person => !person || !clean_(person.name, 100))) return response_("error", nonce);
 
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
@@ -81,7 +84,7 @@ function doPost(e) {
         Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email)
       ).slice(0, 40);
       const cacheKey = "rsvp_" + emailKey;
-      if (cache.get(cacheKey)) return response_("error");
+      if (cache.get(cacheKey)) return response_("error", nonce);
       cache.put(cacheKey, "1", CONFIG.rateLimitSeconds);
 
       const id = PropertiesService.getScriptProperties().getProperty(CONFIG.spreadsheetProperty);
@@ -104,10 +107,10 @@ function doPost(e) {
     } finally {
       lock.releaseLock();
     }
-    return response_("success");
+    return response_("success", nonce);
   } catch (err) {
     console.error(err);
-    return response_("error");
+    return response_("error", nonce);
   }
 }
 
@@ -123,11 +126,15 @@ function safeCell_(value) {
   return /^[=+\-@]/.test(String(value)) ? "'" + value : value;
 }
 
-function response_(status) {
-  const type = status === "success" ? "wedding-rsvp-success" : "wedding-rsvp-error";
+function response_(status, nonce) {
+  const payload = {
+    type: status === "success" ? "wedding-rsvp-success" : "wedding-rsvp-error",
+    nonce: nonce || ""
+  };
+  const message = JSON.stringify(payload);
   return HtmlService.createHtmlOutput(
     '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
-    'window.parent.postMessage({type:"' + type + '"},"*");' +
+    'window.top.postMessage(' + message + ',"*");' +
     '</script></body></html>'
   );
 }
