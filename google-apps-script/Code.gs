@@ -15,7 +15,7 @@ const CONFIG = {
 
 const HEADERS = [
   "Fecha de recepción", "ID de grupo", "Nombre del contacto", "Email de contacto",
-  "Asistencia", "Nombre del asistente", "Relación", "Necesidades alimentarias",
+  "Asistencia", "Nombre del asistente", "Relación", "Necesidades alimentarias", "Preferencia de menú",
   "Autobús", "Horario de vuelta", "Canción", "Comentarios"
 ];
 
