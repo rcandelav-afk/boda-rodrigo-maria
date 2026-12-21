@@ -149,6 +149,8 @@
   });
 
   window.addEventListener("message", event => {
+    const responseFrame = document.getElementById("rsvp-target");
+    if (!responseFrame || event.source !== responseFrame.contentWindow) return;
     if (event.data?.type === "wedding-rsvp-success") {
       message.textContent = "¡Muchas gracias! Hemos recibido vuestra confirmación.";
       form.reset();
