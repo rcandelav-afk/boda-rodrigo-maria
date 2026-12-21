@@ -117,3 +117,40 @@ footer small { font-size: 8px; letter-spacing: .12em; opacity: .65; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* RSVP */
+.rsvp-lead { max-width: 580px; margin: 24px auto 42px !important; }
+.rsvp-form { max-width: 700px; margin: 0 auto; padding: 48px clamp(22px, 5vw, 58px); background: #F8F5EE; text-align: left; border: 1px solid #DDD7CA; }
+.form-intro, .companions-heading { margin-bottom: 25px; }
+.form-intro p, .companions-heading p { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 9px 0 0; }
+.form-step { color: var(--olive); font-size: 8px; letter-spacing: .2em; font-weight: 500; }
+.field-label, .choice-field legend { display: block; color: var(--forest); font-size: 10px; letter-spacing: .08em; margin: 22px 0 9px; font-weight: 500; }
+.rsvp-form input:not([type="radio"]):not([type="checkbox"]), .rsvp-form select, .rsvp-form textarea { width: 100%; border: 1px solid #D7D1C5; border-radius: 0; background: #FBF9F4; padding: 14px 13px; font: 300 12px var(--sans); color: var(--charcoal); outline: none; }
+.rsvp-form input:focus, .rsvp-form select:focus, .rsvp-form textarea:focus { border-color: var(--olive); box-shadow: 0 0 0 2px rgba(137,146,122,.13); }
+.rsvp-form input::placeholder, .rsvp-form textarea::placeholder { color: #A7A397; }
+.choice-field { border: 0; padding: 0; margin: 26px 0 0; }
+.choice-field legend { margin: 0 0 13px; }
+.choice-field label { display: inline-flex; align-items: center; gap: 8px; margin: 0 22px 8px 0; font-size: 11px; color: var(--muted); }
+.choice-field input, .privacy-check input { accent-color: var(--forest); }
+.companions-block, .travel-fields, .extra-fields { border-top: 1px solid #DED8CC; margin-top: 36px; padding-top: 28px; }
+.companions-heading { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+.add-person { border: 1px solid var(--olive); background: transparent; padding: 11px 13px; color: var(--forest); font: 400 10px var(--sans); cursor: pointer; white-space: nowrap; }
+.person-card { position: relative; border: 1px solid #DED8CC; padding: 17px; margin-top: 13px; }
+.person-card h4 { margin: 0 0 8px; font: 500 20px var(--serif); color: var(--forest); }
+.remove-person { position: absolute; top: 13px; right: 13px; border: 0; background: transparent; color: #8A746A; cursor: pointer; font-size: 10px; }
+.person-card .field-label { margin-top: 13px; }
+.privacy-check { display: flex; align-items: flex-start; gap: 9px; margin: 28px 0 20px; font-size: 10px; line-height: 1.7; color: var(--muted); }
+.privacy-check input { margin-top: 2px; }
+.button-submit { width: 100%; border: 1px solid var(--forest); background: var(--forest); color: var(--ivory); cursor: pointer; font-family: var(--sans); }
+.button-submit:hover { background: #26382F; }
+.button-submit:disabled { opacity: .6; cursor: wait; }
+.form-message { min-height: 18px; font-size: 11px; color: var(--forest); margin: 14px 0 0 !important; }
+.form-small { font-size: 9px !important; text-align: center; margin: 13px 0 0 !important; color: #8D8B81 !important; }
+.honeypot, .submit-frame { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.submit-frame { border: 0; }
+@media (max-width: 560px) {
+  .rsvp-form { padding: 30px 19px; }
+  .companions-heading { align-items: flex-start; flex-direction: column; }
+  .add-person { width: 100%; }
+  .choice-field label { display: flex; margin: 12px 0; }
+}
