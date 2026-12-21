@@ -152,22 +152,35 @@
     }, 12000);
   });
 
-  window.addEventListener("message", event => {
-    if (!event.data || !pendingSubmissionNonce || event.data.nonce !== pendingSubmissionNonce) return;
-    if (event.data?.type === "wedding-rsvp-success") {
+  const responseFrame = document.getElementById("rsvp-target");
+  const handleResponse = (status, nonce) => {
+    if (!pendingSubmissionNonce || nonce !== pendingSubmissionNonce) return;
+    if (status === "success") {
       message.textContent = "¡Muchas gracias! Hemos recibido vuestra confirmación.";
       form.reset();
       list.innerHTML = "";
       personCount = 0;
-      submit.disabled = false;
-      submit.textContent = "Enviar confirmación";
-      pendingSubmissionNonce = "";
       updateAttendanceFields();
-    } else if (event.data?.type === "wedding-rsvp-error") {
+    } else {
       message.textContent = "No hemos podido guardar la confirmación. Por favor, inténtalo de nuevo o contacta con nosotros.";
-      submit.disabled = false;
-      submit.textContent = "Enviar confirmación";
-      pendingSubmissionNonce = "";
+    }
+    submit.disabled = false;
+    submit.textContent = "Enviar confirmación";
+    pendingSubmissionNonce = "";
+  };
+
+  // Apps Script devuelve el resultado redirigiendo el iframe a una página
+  // del mismo origen. Así evitamos depender de postMessage entre iframes.
+  responseFrame.addEventListener("load", () => {
+    if (!pendingSubmissionNonce) return;
+    try {
+      const resultUrl = new URL(responseFrame.contentWindow.location.href);
+      if (resultUrl.origin !== window.location.origin ||
+          resultUrl.pathname.split("/").pop() !== "rsvp-result.html") return;
+      handleResponse(resultUrl.searchParams.get("status"), resultUrl.searchParams.get("nonce"));
+    } catch (_) {
+      // La primera carga procede de Google (otro origen); esperamos la redirección
+      // final al resultado alojado junto a esta web.
     }
   });
 })();
