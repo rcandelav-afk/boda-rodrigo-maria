@@ -103,7 +103,7 @@
            card.querySelector(".guest-relation").value.trim(),
            card.querySelector(".guest-dietary").value.trim()
          ))]
-      : [readPerson(form.elements.mainName.value.trim(), "Invitado principal", form.elements.mainDietary.value.trim())];
+      : [readPerson(form.elements.mainName.value.trim(), "Invitado principal", form.elements.mainDietary.value.trim(), form.elements.mainMenu.value.trim())];
 
     const payload = {
       mainName: form.elements.mainName.value.trim(),
