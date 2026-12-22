@@ -43,6 +43,7 @@
   const companionsBlock = document.getElementById("companions-block");
   let personCount = 0;
   let pendingSubmissionNonce = "";
+  let resultPoller = null;
   const MAX_TOTAL_PEOPLE = 10; // Incluye a la persona que rellena el formulario.
 
   const updateAttendanceFields = () => {
@@ -143,31 +144,54 @@
     message.textContent = "Estamos enviando vuestra confirmación...";
     postForm.submit();
     postForm.remove();
-    window.setTimeout(() => {
-      if (submit.disabled) {
-        submit.disabled = false;
-        submit.textContent = "Enviar confirmación";
-        message.textContent = "La confirmación está tardando más de lo esperado. Comprueba con nosotros antes de volver a enviarla.";
+
+    // Confirmación JSONP: no depende de postMessage ni de leer el iframe de Google.
+    let elapsed = 0;
+    resultPoller = window.setInterval(() => {
+      if (!pendingSubmissionNonce) {
+        window.clearInterval(resultPoller);
+        resultPoller = null;
+        return;
       }
-    }, 12000);
+      elapsed += 1000;
+      const check = document.createElement("script");
+      check.src = endpoint + "?check=" + encodeURIComponent(pendingSubmissionNonce) +
+        "&prefix=weddingRsvpJsonp&v=" + Date.now();
+      check.async = true;
+      check.onload = () => check.remove();
+      check.onerror = () => check.remove();
+      document.body.appendChild(check);
+      if (elapsed >= 25000) {
+        window.clearInterval(resultPoller);
+        resultPoller = null;
+        if (pendingSubmissionNonce) {
+          submit.disabled = false;
+          submit.textContent = "Enviar confirmación";
+          message.textContent = "No hemos podido verificar la respuesta. Antes de volver a enviarla, comprueba con nosotros si se ha registrado.";
+          pendingSubmissionNonce = "";
+        }
+      }
+    }, 1000);
   });
 
-  window.addEventListener("message", event => {
-    const data = event.data;
+  window.weddingRsvpJsonp = data => {
     if (!data || !pendingSubmissionNonce || data.nonce !== pendingSubmissionNonce) return;
-    if (data.type === "wedding-rsvp-success") {
+    if (data.status === "pending") return;
+    if (resultPoller) {
+      window.clearInterval(resultPoller);
+      resultPoller = null;
+    }
+    if (data.status === "success") {
       message.textContent = "¡Muchas gracias! Hemos recibido vuestra confirmación.";
       form.reset();
       list.innerHTML = "";
       personCount = 0;
       updateAttendanceFields();
-    } else if (data.type === "wedding-rsvp-error") {
-      message.textContent = "No hemos podido guardar la confirmación. Por favor, inténtalo de nuevo o contacta con nosotros.";
     } else {
-      return;
+      message.textContent = "No hemos podido guardar la confirmación. Por favor, inténtalo de nuevo o contacta con nosotros.";
     }
     submit.disabled = false;
     submit.textContent = "Enviar confirmación";
     pendingSubmissionNonce = "";
-  });
+  };
 })();
