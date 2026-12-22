@@ -65,16 +65,16 @@ function doPost(e) {
     nonce = clean_(data.nonce, 80);
     if (!/^[a-f0-9-]{32,40}$/i.test(nonce)) return response_("error", "");
     if (data.website) return finish_("success", nonce); // honeypot
-    if (data.privacy !== true) return response_("error", nonce);
+    if (data.privacy !== true) return finish_("error", nonce);
     const mainName = clean_(data.mainName, 100);
     const email = clean_(data.email, 150).toLowerCase();
     const attendance = clean_(data.attendance, 40);
     const attendees = Array.isArray(data.attendees) ? data.attendees : [];
-    if (!mainName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return response_("error", nonce);
-    if (!["Sí, allí estaré", "No podré asistir"].includes(attendance)) return response_("error", nonce);
-    if (!attendees.length || attendees.length > CONFIG.maxPeoplePerSubmission) return response_("error", nonce);
-    if (!attendance.startsWith("Sí") && attendees.length !== 1) return response_("error", nonce);
-    if (attendees.some(person => !person || !clean_(person.name, 100))) return response_("error", nonce);
+    if (!mainName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return finish_("error", nonce);
+    if (!["Sí, allí estaré", "No podré asistir"].includes(attendance)) return finish_("error", nonce);
+    if (!attendees.length || attendees.length > CONFIG.maxPeoplePerSubmission) return finish_("error", nonce);
+    if (!attendance.startsWith("Sí") && attendees.length !== 1) return finish_("error", nonce);
+    if (attendees.some(person => !person || !clean_(person.name, 100))) return finish_("error", nonce);
 
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
@@ -84,7 +84,7 @@ function doPost(e) {
         Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email)
       ).slice(0, 40);
       const cacheKey = "rsvp_" + emailKey;
-      if (cache.get(cacheKey)) return response_("error", nonce);
+      if (cache.get(cacheKey)) return finish_("error", nonce);
       cache.put(cacheKey, "1", CONFIG.rateLimitSeconds);
 
       const id = PropertiesService.getScriptProperties().getProperty(CONFIG.spreadsheetProperty);
@@ -110,7 +110,7 @@ function doPost(e) {
     return finish_("success", nonce);
   } catch (err) {
     console.error(err);
-    return response_("error", nonce);
+    return finish_("error", nonce);
   }
 }
 
