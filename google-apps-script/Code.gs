@@ -60,11 +60,11 @@ function doPost(e) {
   let nonce = "";
   try {
     const raw = e && e.parameter && e.parameter.payload;
-    if (!raw || raw.length > 20000) return response_("error", nonce);
+    if (!raw || raw.length > 20000) return finish_("error", nonce);
     const data = JSON.parse(raw);
     nonce = clean_(data.nonce, 80);
     if (!/^[a-f0-9-]{32,40}$/i.test(nonce)) return response_("error", "");
-    if (data.website) return response_("success", nonce); // honeypot
+    if (data.website) return finish_("success", nonce); // honeypot
     if (data.privacy !== true) return response_("error", nonce);
     const mainName = clean_(data.mainName, 100);
     const email = clean_(data.email, 150).toLowerCase();
@@ -107,15 +107,27 @@ function doPost(e) {
     } finally {
       lock.releaseLock();
     }
-    return response_("success", nonce);
+    return finish_("success", nonce);
   } catch (err) {
     console.error(err);
     return response_("error", nonce);
   }
 }
 
-function doGet() {
-  return HtmlService.createHtmlOutput("Servicio de confirmación de asistencia activo.");
+function doGet(e) {
+  const nonce = clean_(e && e.parameter && e.parameter.check, 80);
+  const prefix = clean_(e && e.parameter && e.parameter.prefix, 40);
+  if (!nonce || !/^[a-f0-9-]{32,40}$/i.test(nonce) || prefix !== "weddingRsvpJsonp") {
+    return ContentService.createTextOutput("Solicitud no válida.");
+  }
+  const status = CacheService.getScriptCache().get("rsvp_result_" + nonce) || "pending";
+  const body = prefix + "(" + JSON.stringify({ nonce: nonce, status: status }) + ");";
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+function finish_(status, nonce) {
+  if (nonce) CacheService.getScriptCache().put("rsvp_result_" + nonce, status, 600);
+  return response_(status, nonce);
 }
 
 function clean_(value, max) {
@@ -127,18 +139,5 @@ function safeCell_(value) {
 }
 
 function response_(status, nonce) {
-  const payload = {
-    type: status === "success" ? "wedding-rsvp-success" : "wedding-rsvp-error",
-    nonce: nonce || ""
-  };
-  const message = JSON.stringify(payload);
-  return HtmlService.createHtmlOutput(
-    '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
-    'var data = ' + message + ';' +
-    'window.top.postMessage(data, "*");' +
-    'if (window.parent && window.parent.parent && window.parent.parent.parent) {' +
-    'window.parent.parent.parent.postMessage(data, "*");' +
-    '}' +
-    '</script></body></html>'
-  );
+  return ContentService.createTextOutput("OK");
 }
