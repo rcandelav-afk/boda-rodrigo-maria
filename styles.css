@@ -69,7 +69,9 @@ h2 em { font-weight: 400; color: var(--olive); }
 .program-line p:last-child { color: var(--muted); font-size: 11px; line-height: 1.7; }
 .travel { background: #E8E4D9; display: grid; grid-template-columns: 1fr 1fr; gap: 10%; align-items: center; }
 .travel > div:first-child { max-width: 440px; }
-.travel-card { min-height: 350px; background: linear-gradient(rgba(53,72,63,.76), rgba(53,72,63,.76)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85") center / cover; color: var(--ivory); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.travel-card { min-height: 430px; background: linear-gradient(rgba(35,49,41,.43), rgba(35,49,41,.58)), url("https://static.wixstatic.com/media/5dbf30_4a15f30f22e04fbbbc45d0ceba0eec34~mv2.webp/v1/fill/w_1086%2Ch_734%2Cal_c%2Cq_90%2Cenc_auto/Casa%20Huerta%20del%20Conde%20en%20C%C3%A1ceres%2C%20Bodas%20de%20Arteextreme%C3%B1o%203.webp") center / cover; color: var(--ivory); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; }
+.travel > div:first-child .text-link { margin: 18px 0 0 12px; color: var(--forest); font-size: 9px; }
+.travel > div:first-child .detail { margin-top: 24px; }
 .travel-mark { font: 400 73px var(--serif); letter-spacing: -.06em; border-bottom: 1px solid rgba(243,239,230,.55); padding: 0 28px 17px; margin-bottom: 24px; }
 .travel-card .eyebrow { margin-bottom: 0; }
 .travel-card p:last-child { font-size: 9px; letter-spacing: .2em; }
