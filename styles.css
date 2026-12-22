@@ -45,7 +45,7 @@ h2 em { font-weight: 400; color: var(--olive); }
 .signature span { color: var(--olive); font-style: italic; }
 .section-flourish { display: block; margin-top: 42px; color: var(--sand); font-size: 17px; }
 .celebration { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 9%; padding-top: 20px; padding-bottom: 145px; }
-.celebration-image { min-height: 570px; background: linear-gradient(rgba(38,48,39,.10), rgba(38,48,39,.10)), url("https://cdn.pixabay.com/photo/2018/08/28/00/37/spain-3636311_1280.jpg") center 48% / cover; filter: saturate(.78) brightness(.92); }
+.celebration-image { min-height: 570px; background: linear-gradient(rgba(38,48,39,.08), rgba(38,48,39,.08)), url("https://commons.wikimedia.org/wiki/Special:FilePath/Dehesa%20extreme%C3%B1a.%20Badajoz.jpg?width=1800") center 48% / cover; filter: saturate(.82) brightness(.94); }
 .celebration-copy { max-width: 430px; padding: 35px 0; }
 .celebration-copy p:not(.eyebrow), .travel p:not(.eyebrow), .rsvp p:not(.eyebrow) { color: var(--muted); line-height: 1.9; font-size: 13px; }
 .detail { border-top: 1px solid #D9D3C7; padding: 17px 0 13px; margin-top: 20px; display: flex; flex-direction: column; gap: 7px; }
